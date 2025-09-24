@@ -1,0 +1,19 @@
+<section class="card">
+  <h2>Bhajans</h2>
+  <div id="bhList"></div>
+</section>
+<script type="module">
+import { Preferences } from '@capacitor/preferences';
+async function main(){
+  const el = document.getElementById('bhList');
+  const data = await fetch('content/bhajans/index.json').then(r=>r.json());
+  for(const cat of data.categories){
+    const items = data.items[cat.key] || [];
+    const section = document.createElement('div');
+    section.className = 'card';
+    section.innerHTML = `<h3>${cat.title}</h3>` + items.map(i=>`<p><strong>${i.title}</strong> — <a href="#/bhajans/en/${cat.key}/${i.slug}">English</a> • <a href="#/bhajans/orig/${cat.key}/${i.slug}">Original</a></p>`).join('');
+    el.appendChild(section);
+  }
+}
+main();
+</script>

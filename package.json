@@ -1,0 +1,22 @@
+{
+  "name": "jinvibe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve www -l 5173",
+    "cap:add:ios": "npx cap add ios",
+    "cap:add:android": "npx cap add android",
+    "cap:copy": "npx cap copy",
+    "cap:open:ios": "npx cap open ios",
+    "cap:open:android": "npx cap open android",
+    "tts": "node ./scripts/tts/generate-audio.js",
+    "electron:dev": "cd electron && npm run dev",
+    "electron:build": "cd electron && npm run build"
+  },
+  "devDependencies": {
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "node-html-parser": "^6.1.11"
+  }
+}

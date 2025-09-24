@@ -1,0 +1,23 @@
+{
+  "title": "Bhajans",
+  "categories": [
+    {
+      "key": "stotras",
+      "title": "Stotras",
+      "count": 1
+    }
+  ],
+  "items": {
+    "stotras": [
+      {
+        "slug": "navkar-mantra",
+        "title": "Navkar Mantra",
+        "author": "Traditional",
+        "raga": "—",
+        "taal": "—",
+        "audio": "",
+        "desc": "Universal Jain salutation."
+      }
+    ]
+  }
+}

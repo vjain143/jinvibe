@@ -1,0 +1,6 @@
+{
+  "appId": "org.jinvibe.app",
+  "appName": "Jinvibe",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

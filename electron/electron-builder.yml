@@ -1,0 +1,12 @@
+appId: org.jinvibe.desktop
+productName: Jinvibe
+files:
+  - main.js
+  - ../www/**
+mac:
+  category: public.app-category.education
+  target: [dmg]
+win:
+  target: [nsis]
+linux:
+  target: [AppImage]

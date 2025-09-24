@@ -1,0 +1,65 @@
+{
+  "title": "Daily Niyam (Gentle Practices)",
+  "items": [
+    {
+      "id": "kind_speech",
+      "label": "Kind Speech",
+      "desc": "Pause, then speak with kindness.",
+      "emoji": "🕊️"
+    },
+    {
+      "id": "truthful_note",
+      "label": "Truthful Note",
+      "desc": "Write one honest, kind message.",
+      "emoji": "📝"
+    },
+    {
+      "id": "declutter_one",
+      "label": "Declutter 1",
+      "desc": "Let go of one item or app.",
+      "emoji": "🧹"
+    },
+    {
+      "id": "samayik_5",
+      "label": "Samayik 5",
+      "desc": "5 minutes of stillness.",
+      "emoji": "🧘"
+    },
+    {
+      "id": "pratikraman",
+      "label": "Pratikraman",
+      "desc": "Apologize or repair one thing.",
+      "emoji": "🤝"
+    },
+    {
+      "id": "maitri",
+      "label": "Maitri Bhavna",
+      "desc": "Wish well for all beings.",
+      "emoji": "💚"
+    },
+    {
+      "id": "plant_meal",
+      "label": "Plant-forward",
+      "desc": "Choose a plant-forward meal.",
+      "emoji": "🥗"
+    },
+    {
+      "id": "no_phone_30",
+      "label": "Phone Pause",
+      "desc": "No phone for 30 minutes.",
+      "emoji": "📵"
+    },
+    {
+      "id": "gratitude",
+      "label": "Gratitude",
+      "desc": "Note 3 things you’re grateful for.",
+      "emoji": "🌟"
+    },
+    {
+      "id": "rescue_being",
+      "label": "Rescue a Being",
+      "desc": "Cup & release a tiny insect.",
+      "emoji": "🪲"
+    }
+  ]
+}
