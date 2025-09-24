@@ -1,15 +1,44 @@
-import { Preferences } from '@capacitor/preferences';
+// SAFE Preferences wrapper (works in browser and native)
+const Prefs = {
+  async get(key){
+    try{
+      if (window?.Capacitor?.Plugins?.Preferences) {
+        const res = await window.Capacitor.Plugins.Preferences.get({ key });
+        return res?.value ?? null;
+      }
+    }catch(e){}
+    try{ return localStorage.getItem(key); }catch(e){ return null; }
+  },
+  async set(key, value){
+    try{
+      if (window?.Capacitor?.Plugins?.Preferences) {
+        return await window.Capacitor.Plugins.Preferences.set({ key, value });
+      }
+    }catch(e){}
+    try{ localStorage.setItem(key, value); }catch(e){}
+  }
+};
 
 const elApp = document.getElementById('app');
+
+async function loadPage(file){
+  try{
+    const r = await fetch('pages/' + file, { cache: 'no-cache' });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.text();
+  }catch(e){
+    return `<section class="card"><h2>Page not found</h2><p>Missing: ${file}</p></section>`;
+  }
+}
 
 async function router(){
   const hash = location.hash || '#/home';
   if(hash.startsWith('#/pages/')){
     const pg = hash.split('/')[2];
     const file = pg + '.html';
-    const html = await fetch('pages/' + file).then(r=>r.text()).catch(()=>'<p>Page not found.</p>');
+    const html = await loadPage(file);
     elApp.innerHTML = html;
-    if(location.hash === '#/pages/niyam-wheel' && window.NiyamWheel){ window.NiyamWheel.init(); }
+    if(location.hash === '#/pages/niyam-wheel' && window.NiyamWheel){ window.NiyamWheel.init(Prefs); }
     return;
   }
   // default home
@@ -21,12 +50,9 @@ async function router(){
       <div class="card"><h3>Niyam Wheel</h3><p><a href="#/pages/niyam-wheel">Tap to select today’s niyam</a>.</p></div>
     </section>`;
 }
-window.addEventListener('hashchange', router);
-router();
 
-// Simple fetcher for bhajans index
-async function fetchBhIndex(){
-  const r = await fetch('content/bhajans/index.json');
-  return await r.json();
-}
-window.fetchBhIndex = fetchBhIndex;
+window.addEventListener('hashchange', router);
+window.addEventListener('DOMContentLoaded', router);
+
+// simple export for other modules
+window.Jinvibe = { Prefs };

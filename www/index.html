@@ -6,9 +6,9 @@
   <title>Jinvibe</title>
   <link rel="manifest" href="manifest.webmanifest"/>
   <link rel="stylesheet" href="assets/css/styles.css"/>
-  <script defer src="service-worker-register.js"></script>
-  <script type="module" src="assets/js/app.js"></script>
-  <script type="module" src="assets/js/niyam.js"></script>
+  
+  
+  
 </head>
 <body>
   <header>
@@ -22,5 +22,17 @@
   </header>
   <main id="app"></main>
   <footer>© Jinvibe</footer>
+
+  <script>
+    // Register SW only in production-like contexts to avoid dev caching issues
+    (function(){
+      const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if ('serviceWorker' in navigator && !isLocalhost) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+      }
+    })();
+  </script>
+  <script src="assets/js/niyam.js" type="module"></script>
+  <script src="assets/js/app.js" type="module"></script>
 </body>
 </html>
